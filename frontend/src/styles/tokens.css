@@ -1,0 +1,109 @@
+:root {
+  /* --- Color: "workshop at night" palette --- */
+  --ink: #14161c;           /* app background */
+  --surface: #1c1f27;       /* card / panel surface */
+  --surface-raised: #242832;/* hover / elevated surface */
+  --line: #2f3440;          /* hairline borders */
+  --ember: #ff6b35;         /* primary accent - forge fire */
+  --ember-dim: #d9552a;
+  --copper: #c9a15a;        /* secondary accent - hammered copper */
+  --parchment: #f2ede3;     /* primary text */
+  --steel: #8b92a6;         /* muted text */
+  --steel-dim: #5c6274;
+  --success: #5fb28b;
+  --danger: #e0616b;
+
+  /* --- Type --- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* --- Radii & shadow --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(255, 107, 53, 0.4), 0 0 24px -4px rgba(255, 107, 53, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255, 107, 53, 0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(201, 161, 90, 0.06), transparent 60%);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--steel);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+/* Focus visibility, kept everywhere for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
+}
+
+/* Scrollbar, tuned to the palette rather than left default */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--steel-dim);
+}
