@@ -13,15 +13,18 @@ taskforge/
 ## Quick start
 
 **1. Backend**
+
 ```bash
 cd backend
 npm install
 cp .env.example .env    # fill in MONGO_URI + JWT_SECRET
 npm run dev              # http://localhost:5000
 ```
+
 Swagger docs: `http://localhost:5000/api-docs`
 
 **2. Frontend**
+
 ```bash
 cd frontend
 npm install
@@ -41,8 +44,3 @@ Open `http://localhost:5173`, register an account, and start creating tasks. The
 - ✅ React frontend: register/login, protected dashboard, JWT-authenticated requests, CRUD UI, success/error messaging
 - ✅ Security: helmet, CORS allow-list, rate limiting on auth routes, Mongo query sanitization, input validation
 - ✅ Scalable, modular project structure (routes → controllers → models) — see backend/README.md for the scalability write-up
-
-## Deploying
-
-- **Backend**: any Node host (Render, Railway, Fly.io) + MongoDB Atlas free tier.
-- **Frontend**: Vercel/Netlify, pointing `VITE_API_URL` at the deployed backend.
